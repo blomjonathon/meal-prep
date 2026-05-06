@@ -1,0 +1,131 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 10px;
+    font-size: 16px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+#week-selector {
+    text-align: center;
+    margin: 10px 0;
+}
+
+#week-selector button {
+    margin: 0 5px;
+    padding: 12px 24px;
+    background-color: #f2f2f2;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    font-size: 1em;
+    border-radius: 5px;
+}
+
+#week-selector button.active {
+    background-color: #ddd;
+}
+
+#week-info {
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.9em;
+    margin-bottom: 20px;
+}
+
+#meal-plan {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 auto;
+    font-size: 0.9em;
+}
+
+#meal-plan th, #meal-plan td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+#meal-plan th {
+    background-color: #f2f2f2;
+    font-size: 0.8em;
+}
+
+select {
+    width: 100%;
+    font-size: 0.9em;
+    padding: 5px;
+    height: 40px;
+    box-sizing: border-box;
+}
+
+.ingredients {
+    font-size: 0.8em;
+    color: #555;
+    margin-top: 5px;
+    text-align: left;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+    body {
+        margin: 5px;
+    }
+
+    h1 {
+        font-size: 1.2em;
+    }
+
+    #week-selector button {
+        padding: 10px 20px;
+        font-size: 0.9em;
+        margin: 0 2px;
+    }
+
+    #week-info {
+        font-size: 0.8em;
+    }
+
+    #meal-plan {
+        font-size: 0.8em;
+        overflow-x: auto;
+        display: block;
+        white-space: nowrap;
+    }
+
+    #meal-plan th, #meal-plan td {
+        padding: 5px;
+        min-width: 120px;
+    }
+
+    select {
+        font-size: 0.8em;
+        padding: 4px;
+        height: 35px;
+        box-sizing: border-box;
+    }
+
+    .ingredients {
+        font-size: 0.7em;
+    }
+}
+
+@media (max-width: 480px) {
+    #meal-plan th, #meal-plan td {
+        min-width: 100px;
+        padding: 4px;
+    }
+
+    select {
+        font-size: 0.7em;
+        height: 30px;
+        box-sizing: border-box;
+    }
+
+    .ingredients {
+        font-size: 0.6em;
+    }
+}
