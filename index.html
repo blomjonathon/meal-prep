@@ -13,22 +13,17 @@
         <button id="nextWeek">Next Week</button>
     </div>
     <p id="week-info"></p>
-    <table id="meal-plan">
-        <thead>
-            <tr>
-                <th>Day</th>
-                <th>Breakfast</th>
-                <th>Lunch</th>
-                <th>Dinner</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!-- Rows will be generated here -->
-        </tbody>
-    </table>
-            <!-- Rows will be generated here -->
-        </tbody>
-    </table>
+    <button id="shopping-list-btn">Generate Shopping List</button>
+    <div id="meal-plan">
+        <!-- Cards will be generated here -->
+    </div>
+    <div id="shopping-list-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Shopping List</h2>
+            <ul id="shopping-list"></ul>
+        </div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>

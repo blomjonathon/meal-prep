@@ -42,16 +42,45 @@ function getDays() {
 
 const daysOfWeek = getDays();
 
-function generateTable() {
-    const tbody = document.querySelector('#meal-plan tbody');
-    tbody.innerHTML = '';
+function savePlan(event) {
+    const select = event.target;
+    const day = select.dataset.day;
+    const meal = select.dataset.meal;
+    const value = select.value;
+    if (!mealPlan[day]) mealPlan[day] = {};
+    mealPlan[day][meal] = value;
+    localStorage.setItem(weekKey, JSON.stringify(mealPlan));
+    // Update ingredients
+    const ingredientsDiv = select.nextElementSibling;
+    if (value) {
+        const selectedMeal = meals[meal].find(m => m.name === value);
+        ingredientsDiv.textContent = 'Ingredients: ' + selectedMeal.ingredients.join(', ');
+    } else {
+        ingredientsDiv.textContent = '';
+    }
+}
+
+function generateCards() {
+    const container = document.querySelector('#meal-plan');
+    container.innerHTML = '';
     daysOfWeek.forEach(day => {
-        const tr = document.createElement('tr');
-        const tdDay = document.createElement('td');
-        tdDay.textContent = day;
-        tr.appendChild(tdDay);
+        const dayCard = document.createElement('div');
+        dayCard.className = 'day-card';
+        
+        const dayTitle = document.createElement('div');
+        dayTitle.className = 'day-title';
+        dayTitle.textContent = day;
+        dayCard.appendChild(dayTitle);
+        
         ['breakfast', 'lunch', 'dinner'].forEach(mealType => {
-            const td = document.createElement('td');
+            const mealItem = document.createElement('div');
+            mealItem.className = 'meal-item';
+            
+            const mealLabel = document.createElement('div');
+            mealLabel.className = 'meal-label';
+            mealLabel.textContent = mealType.charAt(0).toUpperCase() + mealType.slice(1);
+            mealItem.appendChild(mealLabel);
+            
             const select = document.createElement('select');
             select.dataset.day = day;
             select.dataset.meal = mealType;
@@ -70,7 +99,8 @@ function generateTable() {
                 select.appendChild(option);
             });
             select.addEventListener('change', savePlan);
-            td.appendChild(select);
+            mealItem.appendChild(select);
+            
             const ingredientsDiv = document.createElement('div');
             ingredientsDiv.className = 'ingredients';
             if (mealPlan[day] && mealPlan[day][mealType]) {
@@ -79,29 +109,50 @@ function generateTable() {
                     ingredientsDiv.textContent = 'Ingredients: ' + selectedMeal.ingredients.join(', ');
                 }
             }
-            td.appendChild(ingredientsDiv);
-            tr.appendChild(td);
+            mealItem.appendChild(ingredientsDiv);
+            
+            dayCard.appendChild(mealItem);
         });
-        tbody.appendChild(tr);
+        
+        container.appendChild(dayCard);
     });
 }
 
-function savePlan(event) {
-    const select = event.target;
-    const day = select.dataset.day;
-    const meal = select.dataset.meal;
-    const value = select.value;
-    if (!mealPlan[day]) mealPlan[day] = {};
-    mealPlan[day][meal] = value;
-    localStorage.setItem(weekKey, JSON.stringify(mealPlan));
-    // Update ingredients
-    const ingredientsDiv = select.nextElementSibling;
-    if (value) {
-        const selectedMeal = meals[meal].find(m => m.name === value);
-        ingredientsDiv.textContent = 'Ingredients: ' + selectedMeal.ingredients.join(', ');
+function generateShoppingList() {
+    const ingredientCount = {};
+    
+    // Collect all ingredients from selected meals
+    Object.values(mealPlan).forEach(dayMeals => {
+        Object.entries(dayMeals).forEach(([mealType, mealName]) => {
+            if (mealName) {
+                const selectedMeal = meals[mealType].find(m => m.name === mealName);
+                if (selectedMeal) {
+                    selectedMeal.ingredients.forEach(ingredient => {
+                        ingredientCount[ingredient] = (ingredientCount[ingredient] || 0) + 1;
+                    });
+                }
+            }
+        });
+    });
+    
+    // Display the shopping list
+    const shoppingList = document.getElementById('shopping-list');
+    shoppingList.innerHTML = '';
+    
+    if (Object.keys(ingredientCount).length === 0) {
+        const li = document.createElement('li');
+        li.textContent = 'No meals selected yet.';
+        shoppingList.appendChild(li);
     } else {
-        ingredientsDiv.textContent = '';
+        Object.entries(ingredientCount).sort().forEach(([ingredient, count]) => {
+            const li = document.createElement('li');
+            li.textContent = `${ingredient}${count > 1 ? ` (${count})` : ''}`;
+            shoppingList.appendChild(li);
+        });
     }
+    
+    // Show the modal
+    document.getElementById('shopping-list-modal').style.display = 'block';
 }
 
 function updateWeek(offset) {
@@ -123,12 +174,25 @@ function updateWeek(offset) {
     // Update buttons
     document.getElementById('thisWeek').classList.toggle('active', offset === 0);
     document.getElementById('nextWeek').classList.toggle('active', offset === 1);
-    generateTable();
+    generateCards();
 }
 
 // Event listeners
 document.getElementById('thisWeek').addEventListener('click', () => updateWeek(0));
 document.getElementById('nextWeek').addEventListener('click', () => updateWeek(1));
+document.getElementById('shopping-list-btn').addEventListener('click', generateShoppingList);
+
+// Modal close functionality
+document.querySelector('.close').addEventListener('click', () => {
+    document.getElementById('shopping-list-modal').style.display = 'none';
+});
+
+window.addEventListener('click', (event) => {
+    const modal = document.getElementById('shopping-list-modal');
+    if (event.target === modal) {
+        modal.style.display = 'none';
+    }
+});
 
 // Initial setup
 updateWeek(0);

@@ -37,29 +37,47 @@ h1 {
 }
 
 #meal-plan {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 0 auto;
-    font-size: 0.9em;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px 0;
 }
 
-#meal-plan th, #meal-plan td {
+.day-card {
     border: 1px solid #ddd;
-    padding: 8px;
-    text-align: center;
+    border-radius: 8px;
+    padding: 15px;
+    background-color: #f9f9f9;
 }
 
-#meal-plan th {
-    background-color: #f2f2f2;
-    font-size: 0.8em;
+.day-title {
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.meal-item {
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: white;
+    border-radius: 5px;
+    border: 1px solid #eee;
+}
+
+.meal-label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 0.9em;
 }
 
 select {
     width: 100%;
     font-size: 0.9em;
-    padding: 5px;
+    padding: 8px;
     height: 40px;
     box-sizing: border-box;
+    border-radius: 4px;
+    border: 1px solid #ccc;
 }
 
 .ingredients {
@@ -67,6 +85,69 @@ select {
     color: #555;
     margin-top: 5px;
     text-align: left;
+}
+
+#shopping-list-btn {
+    display: block;
+    margin: 15px auto;
+    padding: 12px 24px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+#shopping-list-btn:hover {
+    background-color: #45a049;
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 8px;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+}
+
+#shopping-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+#shopping-list li {
+    padding: 5px 0;
+    border-bottom: 1px solid #eee;
 }
 
 /* Mobile styles */
@@ -89,15 +170,24 @@ select {
         font-size: 0.8em;
     }
 
-    #meal-plan {
-        font-size: 0.8em;
-        overflow-x: auto;
-        display: block;
-        white-space: nowrap;
+    .day-card {
+        padding: 10px;
     }
 
-    #meal-plan th, #meal-plan td {
-        padding: 5px;
+    .meal-item {
+        padding: 8px;
+    }
+
+    #shopping-list-btn {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+
+    .modal-content {
+        width: 90%;
+        margin: 20% auto;
+    }
+}
         min-width: 120px;
     }
 
