@@ -13,6 +13,10 @@
         <button id="nextWeek">Next Week</button>
     </div>
     <p id="week-info"></p>
+    <div id="meal-visibility">
+        <label><input type="checkbox" id="toggleBreakfast"> Show Breakfast</label>
+        <label><input type="checkbox" id="toggleLunch"> Show Lunch</label>
+    </div>
     <button id="shopping-list-btn">Generate Shopping List</button>
     <div id="meal-plan">
         <!-- Cards will be generated here -->
@@ -22,6 +26,10 @@
             <span class="close">&times;</span>
             <h2>Shopping List</h2>
             <ul id="shopping-list"></ul>
+            <div id="shopping-list-add">
+                <input type="text" id="new-item-input" placeholder="Add item...">
+                <button type="button" id="add-item-btn">Add</button>
+            </div>
         </div>
     </div>
     <div id="recipe-modal" class="modal">
